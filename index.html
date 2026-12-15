@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emerald Decay Universe — DSM Games</title>
+<meta name="description" content="Emerald Decay Universe: one Seattle zombie apocalypse told through games, music, and lore. MA — Mature 17+. Not suitable for children.">
+<style>
+  :root{--bg:#07090a;--panel:#10151a;--ink:#f2efe6;--muted:#a7a29a;--crimson:#e1062c;--emerald:#19e07a;--line:#1f2a24}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+  a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);padding:20px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-family:Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:.14em;font-size:20px;text-decoration:none}
+  .logo span{color:var(--emerald)}
+  nav{font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  nav a{text-decoration:none;color:var(--muted);margin-left:22px}nav a:hover{color:var(--ink)}
+  .hero{padding:96px 0 72px;text-align:center;
+    background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(25,224,122,.16),transparent 65%),
+               radial-gradient(ellipse 60% 50% at 50% 110%,rgba(225,6,44,.13),transparent 65%)}
+  .kicker{font-family:Arial,Helvetica,sans-serif;letter-spacing:.34em;text-transform:uppercase;font-size:12px;color:var(--emerald)}
+  h1{font-size:clamp(44px,8vw,88px);line-height:1.02;margin:18px 0 10px;font-weight:900}
+  h1 .red{color:var(--crimson)}
+  .tag{font-size:clamp(17px,2.6vw,22px);color:var(--muted);max-width:680px;margin:0 auto}
+  .cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:14px 28px;border-radius:4px;text-decoration:none;border:1px solid var(--line)}
+  .btn.primary{background:var(--emerald);border-color:var(--emerald);color:#04140a}
+  .btn.ghost{color:var(--ink)}.btn:hover{filter:brightness(1.15)}
+  .rating{display:inline-block;margin-top:30px;border:2px solid #e8e8e8;padding:8px 14px;font-family:Arial,Helvetica,sans-serif;text-align:center;line-height:1.15}
+  .rating b{font-size:26px;letter-spacing:.06em}
+  .rating span{display:block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#bbb}
+  section{padding:64px 0}
+  h2{font-family:Arial,Helvetica,sans-serif;letter-spacing:.2em;text-transform:uppercase;font-size:15px;color:var(--emerald);margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px}
+  .card h3{font-size:22px;margin-bottom:8px}.card p{color:var(--muted);font-size:15px}
+  .card .status{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson);display:block;margin-bottom:12px}
+  .shot{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+  .caption{color:var(--muted);font-size:14px;margin-top:12px;text-align:center}
+  .about p{color:var(--muted);max-width:760px;font-size:17px}.about p+p{margin-top:14px}
+  .tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .track{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;gap:16px;align-items:center}
+  .track img{width:84px;height:84px;border-radius:6px;object-fit:cover;flex:none}
+  .track h3{font-size:18px;margin-bottom:2px}
+  .track p{color:var(--muted);font-size:13px;margin-bottom:8px}
+  .track audio{width:100%;height:34px}
+  .track .meta{flex:1;min-width:0}
+  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+  .player{position:fixed;left:0;right:0;bottom:0;background:rgba(10,14,12,.96);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:14px;font-family:Arial,Helvetica,sans-serif;z-index:50}
+  .player button{background:var(--emerald);border:0;color:#04140a;font-weight:900;border-radius:50%;width:42px;height:42px;font-size:16px;cursor:pointer;flex:none}
+  .player .now{font-size:13px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .player .now span{color:var(--muted);display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  body{padding-bottom:72px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="https://dsmgaming.com">DSM<span>.</span>GAMING™</a>
+  <nav>
+    <a href="#games">Games</a>
+    <a href="#music">Music</a>
+    <a href="#lore">Lore</a>
+    <a href="https://patreon.dsmgaming.com">Patreon</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">Emerald Decay Universe</div>
+  <h1>SEATTLE FELL.<br><span class="red">PLAY THE DECAY.</span></h1>
+  <p class="tag">One zombie apocalypse, told through every game we make. Pike Place Market. The Gum Wall. Gasworks Park. The Space Needle. Different windows — same dead city.</p>
+  <div class="cta">
+    <a class="btn primary" href="#games">See the games</a>
+    <a class="btn ghost" href="#music">Hear the soundtrack</a>
+  </div>
+  <div><div class="rating"><b>MA</b><span>Mature 17+ · Not suitable for children</span></div></div>
+</div></div>
+
+<section><div class="wrap">
+  <img class="shot" src="images/meshy-zombie-bullet-hell.png" alt="Emerald Decay survival mode — top-down Seattle street, zombies closing in">
+  <p class="caption">Survival mode. Health at 40, 21 zombies closing in, and the hideout waiting at the top of the Space Needle.</p>
+</div></section>
+
+<section id="games"><div class="wrap">
+  <h2>The Games</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="status">Flagship — In Development</span>
+      <h3>Emerald Decay Universe: The Beginning</h3>
+      <p>It starts with a tutorial on Bainbridge Island, at the campgrounds. Then Seattle: nine handcrafted regions on a real map, roughly three miles by three miles each. Loot the houses, watch the clock — 45 minutes per run — and extract at one of three elevators back up to your hideout at the top of the Space Needle, where you can walk around, decorate, and place what you scavenged. Third-person top-down extraction, with a survival mode on the side.</p>
+    </div>
+    <div class="card">
+      <span class="status">Playable Soon</span>
+      <h3>Emerald Decay Universe: The Onslaught</h3>
+      <p>The original. A particle-drenched horde shooter built in raw JavaScript. Seven full rewrites deep and still standing.</p>
+    </div>
+    <div class="card">
+      <span class="status">In Development</span>
+      <h3>Emerald Decay Universe: Ground Zero</h3>
+      <p>Top-down 3D horde shooter at Pike Place Market. One .357 Magnum, no ammo limit — just a reload pause long enough to scare you.</p>
+    </div>
+    <div class="card">
+      <span class="status">In Development</span>
+      <h3>Emerald Decay Universe: Underground</h3>
+      <p>Bullet-hell survival beneath the streets, starting in the Seattle Underground. The city above is dead. Below is worse.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="music"><div class="wrap">
+  <h2>The Soundtrack</h2>
+  <div class="tracks">
+    <div class="track"><img src="music/covers/emerald-decay.jpg" alt="Emerald Decay cover"><div class="meta"><h3>Emerald Decay</h3><p>The anthem. System online. Objective active. Locate and extract.</p><audio controls preload="none" src="music/audio/emerald-decay.mp3"></audio></div></div>
+    <div class="track"><img src="music/covers/seattle-on-fire.jpg" alt="Seattle on Fire cover"><div class="meta"><h3>Seattle on Fire</h3><p>The chant. Smash their heads, let them drop, gotta survive now.</p><audio controls preload="none" src="music/audio/seattle-on-fire.mp3"></audio></div></div>
+    <div class="track"><img src="music/covers/emerald-grave.jpg" alt="Emerald Grave cover"><div class="meta"><h3>Emerald Grave</h3><p>They don't breathe, they just wanna eat.</p><audio controls preload="none" src="music/audio/emerald-grave.mp3"></audio></div></div>
+    <div class="track"><img src="music/covers/emerald-machine.jpg" alt="Emerald Machine cover"><div class="meta"><h3>Emerald Machine</h3><p>Space Needle in the fog. Time to survive in this emerald machine.</p><audio controls preload="none" src="music/audio/emerald-machine.mp3"></audio></div></div>
+    <div class="track"><img src="music/covers/ferns-in-the-ribcage.jpg" alt="Ferns in the Ribcage cover"><div class="meta"><h3>Ferns in the Ribcage</h3><p>Nature taking the city back. This ain't the city that we used to own.</p><audio controls preload="none" src="music/audio/ferns-in-the-ribcage.mp3"></audio></div></div>
+    <div class="track"><img src="music/covers/earth-breathes-deep.jpg" alt="Earth Breathes Deep cover"><div class="meta"><h3>Earth Breathes Deep</h3><p>The atmosphere piece. Statues start to breathe.</p><audio controls preload="none" src="music/audio/earth-breathes-deep.mp3"></audio></div></div>
+  </div>
+</div></section>
+
+<section id="lore"><div class="wrap about">
+  <h2>The Universe</h2>
+  <p>Emerald Decay Universe is not one game. It's a whole Seattle zombie apocalypse — and every game is a different window into the same world. The trailer is coming: a breaking-news segment about a sickness spreading through Seattle. Nobody on air knows what it really is yet.</p>
+  <p>Games, lore, graphic novels, and music, all under one roof. Support development on <a href="https://patreon.dsmgaming.com" style="color:var(--emerald)">Patreon</a>.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div>© <span id="year"></span> DSM Games · Seattle, WA · MA — Mature 17+</div>
+  <div><a href="https://dsmgaming.com">DSM Gaming™</a> · <a href="https://patreon.dsmgaming.com">Patreon</a></div>
+</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<div class="player">
+  <button id="playBtn" aria-label="Play soundtrack">▶</button>
+  <div class="now"><span>Emerald Decay Universe Soundtrack · Looping</span><div id="nowPlaying">Press play — all six tracks, on loop</div></div>
+  <button id="nextBtn" aria-label="Next track" style="background:transparent;color:var(--emerald);border:1px solid var(--line)">⏭</button>
+</div>
+<audio id="deck" preload="none"></audio>
+<script>
+const tracks=[
+ ["Emerald Decay","music/audio/emerald-decay.mp3"],
+ ["Seattle on Fire","music/audio/seattle-on-fire.mp3"],
+ ["Emerald Grave","music/audio/emerald-grave.mp3"],
+ ["Emerald Machine","music/audio/emerald-machine.mp3"],
+ ["Ferns in the Ribcage","music/audio/ferns-in-the-ribcage.mp3"],
+ ["Earth Breathes Deep","music/audio/earth-breathes-deep.mp3"]];
+let i=0;const deck=document.getElementById('deck'),btn=document.getElementById('playBtn'),now=document.getElementById('nowPlaying');
+function load(n,play){i=(n+tracks.length)%tracks.length;deck.src=tracks[i][1];now.textContent=tracks[i][0];if(play)deck.play();}
+btn.onclick=()=>{if(!deck.src)load(0,true);else if(deck.paused)deck.play();else deck.pause();};
+document.getElementById('nextBtn').onclick=()=>load(i+1,true);
+deck.onplay=()=>btn.textContent='⏸';deck.onpause=()=>btn.textContent='▶';
+deck.onended=()=>load(i+1,true);
+</script>
+</body>
+</html>

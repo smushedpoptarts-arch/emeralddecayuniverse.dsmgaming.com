@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Emerald Decay Universe: The Onslaught</title>
+<title>Emerald Decay: The Onslaught</title>
 <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Audiowide&display=swap" rel="stylesheet" />
 <style>
 * { user-select: none; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
@@ -3075,6 +3075,20 @@ renderSettings();
 resetFocus();
 resize();
 requestAnimationFrame(gameLoop);
+</script>
+<div id="dsmPlayer" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:rgba(10,14,12,.92);border:1px solid #1f2a24;border-radius:999px;padding:6px 14px 6px 6px;display:flex;align-items:center;gap:10px;font-family:Arial,sans-serif;color:#f2efe6">
+<button id="dsmPlay" aria-label="Play soundtrack" style="background:#19e07a;border:0;color:#04140a;font-weight:900;border-radius:50%;width:36px;height:36px;font-size:14px;cursor:pointer">▶</button>
+<div style="font-size:12px;letter-spacing:.05em"><span style="display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#a7a29a">Emerald Decay Universe Soundtrack</span><span id="dsmNow">Press play — six tracks, looping</span></div>
+<button id="dsmNext" aria-label="Next track" style="background:transparent;color:#19e07a;border:1px solid #1f2a24;border-radius:50%;width:36px;height:36px;cursor:pointer">⏭</button></div>
+<audio id="dsmDeck" preload="none"></audio>
+<script>
+(function(){const base="https://emeralddecayuniverse.dsmgaming.com/music/audio/";
+const tracks=[["Emerald Decay","emerald-decay.mp3"],["Seattle on Fire","seattle-on-fire.mp3"],["Emerald Grave","emerald-grave.mp3"],["Emerald Machine","emerald-machine.mp3"],["Ferns in the Ribcage","ferns-in-the-ribcage.mp3"],["Earth Breathes Deep","earth-breathes-deep.mp3"]];
+let i=0;const deck=document.getElementById('dsmDeck'),btn=document.getElementById('dsmPlay'),now=document.getElementById('dsmNow');
+function load(n,play){i=(n+tracks.length)%tracks.length;deck.src=base+tracks[i][1];now.textContent=tracks[i][0];if(play)deck.play();}
+btn.onclick=()=>{if(!deck.src)load(0,true);else if(deck.paused)deck.play();else deck.pause();};
+document.getElementById('dsmNext').onclick=()=>load(i+1,true);
+deck.onplay=()=>btn.textContent='⏸';deck.onpause=()=>btn.textContent='▶';deck.onended=()=>load(i+1,true);})();
 </script>
 </body>
 </html>

@@ -1412,6 +1412,7 @@ function getMoveDir() {
     let dx = 0, dy = 0;
     if (keys.w) dy -= 1; if (keys.s) dy += 1; if (keys.a) dx -= 1; if (keys.d) dx += 1;
     if (dx !== 0 || dy !== 0) { const l = Math.hypot(dx, dy); return { x: dx/l, y: dy/l }; }
+    if (window.__touchMove && (Math.abs(window.__touchMove.x) > 0.1 || Math.abs(window.__touchMove.y) > 0.1)) return window.__touchMove;
     if (gamepadConnected && (Math.abs(gp.leftX) > 0.1 || Math.abs(gp.leftY) > 0.1)) return { x: gp.leftX, y: gp.leftY };
     return { x: 0, y: 0 };
 }
@@ -3089,6 +3090,45 @@ function load(n,play){i=(n+tracks.length)%tracks.length;deck.src=base+tracks[i][
 btn.onclick=()=>{if(!deck.src)load(0,true);else if(deck.paused)deck.play();else deck.pause();};
 document.getElementById('dsmNext').onclick=()=>load(i+1,true);
 deck.onplay=()=>btn.textContent='⏸';deck.onpause=()=>btn.textContent='▶';deck.onended=()=>load(i+1,true);})();
+</script>
+<style>
+#touchUI{display:none}
+@media (pointer:coarse){#touchUI.on{display:block}}
+#touchUI .stick{position:fixed;left:18px;bottom:84px;width:128px;height:128px;border-radius:50%;background:rgba(10,20,16,.45);border:2px solid rgba(25,224,122,.55);z-index:90000;touch-action:none}
+#touchUI .nub{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:rgba(25,224,122,.75);transform:translate(-50%,-50%)}
+#touchUI .tbtn{position:fixed;z-index:90000;border-radius:50%;border:2px solid rgba(25,224,122,.6);background:rgba(10,20,16,.55);color:#eafff3;font-family:Arial,sans-serif;font-weight:900;touch-action:none}
+#touchDash{right:22px;bottom:150px;width:84px;height:84px;font-size:15px}
+#touchFire{right:118px;bottom:84px;width:84px;height:84px;font-size:15px}
+#touchItem{right:22px;bottom:250px;width:64px;height:64px;font-size:12px}
+#touchPause{right:16px;top:64px;width:52px;height:52px;font-size:18px}
+</style>
+<div id="touchUI">
+ <div class="stick" id="touchStick"><div class="nub" id="touchNub"></div></div>
+ <button class="tbtn" id="touchDash">DASH</button>
+ <button class="tbtn" id="touchFire">FIRE</button>
+ <button class="tbtn" id="touchItem">ITEM</button>
+ <button class="tbtn" id="touchPause" aria-label="Pause">⏸</button>
+</div>
+<script>
+(function(){
+ window.__touchMove={x:0,y:0};
+ const ui=document.getElementById('touchUI');
+ if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)ui.classList.add('on');
+ addEventListener('touchstart',()=>ui.classList.add('on'),{once:true,passive:true});
+ const stick=document.getElementById('touchStick'),nub=document.getElementById('touchNub');
+ let sid=null;
+ function setNub(dx,dy){nub.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';}
+ stick.addEventListener('touchstart',e=>{e.preventDefault();sid=e.changedTouches[0].identifier;move(e);},{passive:false});
+ stick.addEventListener('touchmove',e=>{e.preventDefault();move(e);},{passive:false});
+ function move(e){for(const t of e.changedTouches){if(t.identifier!==sid)continue;const r=stick.getBoundingClientRect();let dx=t.clientX-(r.left+r.width/2),dy=t.clientY-(r.top+r.height/2);const d=Math.hypot(dx,dy),max=44;if(d>max){dx=dx/d*max;dy=dy/d*max;}setNub(dx,dy);const dead=8;window.__touchMove=(Math.hypot(dx,dy)<dead)?{x:0,y:0}:{x:dx/max,y:dy/max};}}
+ function end(e){for(const t of e.changedTouches){if(t.identifier===sid){sid=null;window.__touchMove={x:0,y:0};setNub(0,0);}}}
+ stick.addEventListener('touchend',end);stick.addEventListener('touchcancel',end);
+ const press=(id,down,up)=>{const el=document.getElementById(id);el.addEventListener('touchstart',e=>{e.preventDefault();down&&down();},{passive:false});el.addEventListener('touchend',e=>{e.preventDefault();up&&up();},{passive:false});};
+ press('touchDash',()=>{try{if(gameRunning&&!gamePaused)tryDash(getMoveDir());}catch(_){}});
+ press('touchItem',()=>{try{useItem();}catch(_){}});
+ press('touchPause',()=>{try{const b=document.getElementById('pause-btn');if(b)b.click();}catch(_){}});
+ press('touchFire',()=>{try{mouseDown=true;initAudio();}catch(_){}},()=>{try{mouseDown=false;}catch(_){}});
+})();
 </script>
 </body>
 </html>
